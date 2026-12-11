@@ -24,6 +24,30 @@
           "value": "该猜想给出互异分拆总权重的对数主导增长率。每个分拆的权重为其各部分乘积的平方。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant coefficient at zero is one. The singleton contribution gives a positive coefficient at each positive index. Totalized real operations at exceptional initial indices leave the limit unchanged.",
+        "correspondence": {
+          "conclusion": "The real coefficient logarithm divided by the product of the square root of twice the index and the difference between the natural logarithm of twice the index and two tends to one.",
+          "correspondence": "Coefficientwise truncation preserves the coefficient, and the comparison function is eventually positive. The real ratio therefore expresses the original asymptotic equivalence.",
+          "definitions": "The index coefficient comes from the product over positive integers through that index. In each factor the constant selection omits the part and the monomial selection uses it once with its square as weight.",
+          "hypotheses": "The sequence is indexed by all nonnegative integers. The exponent is fixed at two, and the limit is taken at infinity with the natural logarithm.",
+          "reviewer": "site-review-s-ruJdmv_l0Hw-8gzBAsL_SiZSoyMpPuyv6akhk7hmc",
+          "scope": "The signed Formula item poses this square-weight conjecture independently. The fixed Lean result proves it in full.",
+          "source_statement": "OEIS A092484 gives the generating product in the sequence name, the partition interpretation in Comments and the asymptotic conjecture in the signed Formula item of December 27, 2020."
+        },
+        "dependencies": "The target uses Mathlib. The proof invokes the fixed Trureturing square-weight result, which follows from the fixed-exponent theorem.",
+        "domains": "The indices and polynomial coefficients are natural numbers, and the logarithm and quotient are real.",
+        "evidence": {
+          "audit_sha256": "526f64c5f148c2e8d69e5ff6eec651f3175f2a979a1e0561b7cbbda09635b5eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "630c744bb32ea4ad49e5e310c3a2ef59fa5f59bf98279acdc93eb3976887b024"
+        },
+        "nonvacuity": "Arbitrarily large natural indices have positive coefficients and the comparison function is positive on a cofinal tail.",
+        "preparer": "site-publication-0f7d6fa6843e7d4d727976e9850c7e1f118c3c5d",
+        "reviewer": "site-review-s-ruJdmv_l0Hw-8gzBAsL_SiZSoyMpPuyv6akhk7hmc",
+        "source_sha256": "4d516ce55a14bef403c9840b696a9253213b4ee1aa7e57e7209a0d9f1ed97f09",
+        "target_digest": "7d007dbb8c88c22814737fd4c7f13525da15bd8dd681ca17c34f387e54e5bc27"
+      },
       "source": {
         "authors": [
           "Václav Kotěšovec"
@@ -34,7 +58,7 @@
         "revision": "0f7d6fa6843e7d4d727976e9850c7e1f118c3c5d",
         "sha256": "4d516ce55a14bef403c9840b696a9253213b4ee1aa7e57e7209a0d9f1ed97f09"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d007dbb8c88c22814737fd4c7f13525da15bd8dd681ca17c34f387e54e5bc27"
     }
   }

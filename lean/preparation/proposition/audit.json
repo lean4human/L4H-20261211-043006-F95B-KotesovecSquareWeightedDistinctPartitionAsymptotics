@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the interval of parts is empty and the constant coefficient of the empty product is one.",
+      "clause": "coefficient-definition",
+      "conclusion": "The degree-index coefficient of the finite natural polynomial is the coefficient of that degree in the formal product.",
+      "definitions": "Each factor adds one to a monomial whose degree is its positive part index and whose coefficient is the square of that part.",
+      "dependencies": "Mathlib provides interval products, polynomial constants, the polynomial variable and coefficient extraction.",
+      "hypotheses": "The generating product is formal. Each coefficient depends on finitely many factors, independently of analytic convergence.",
+      "nonvacuity": "The index set includes all natural numbers. At each positive index the factor for the index itself gives a positive contribution.",
+      "quantifiers": "The sequence is defined for every nonnegative integer, and every part index is positive.",
+      "scope_and_credit": "The generating product is the sequence name in OEIS A092484. The author section credits Jon Perry and the offset confirms index zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes in degree zero. The singleton partition contributes the square of each positive index.",
+      "clause": "partition-interpretation",
+      "conclusion": "Degree selection retains exactly the subsets of parts whose sum is the index and adds their squared product weights.",
+      "definitions": "Selecting the monomial for a part records its square in the weight. Multiplication gives the square of the product of the selected parts.",
+      "dependencies": "The correspondence uses expansion and coefficient extraction in the semiring of natural-coefficient polynomials.",
+      "hypotheses": "The product includes each positive part index through the coefficient index once, so selecting a subset uses each part at most once.",
+      "nonvacuity": "At index six the four partitions give weights thirty-six, twenty-five, sixty-four and thirty-six, with total one hundred sixty-one.",
+      "quantifiers": "For each index the sum runs over every partition of that index into distinct positive parts.",
+      "scope_and_credit": "OEIS A092484 Comments and Example give this interpretation for the square-weighted sequence credited to Jon Perry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero all factors contribute their constant selections, represented by the empty product over the interval from one through zero.",
+      "clause": "truncation-and-zero",
+      "conclusion": "The finite interval product computes the formal coefficient and gives the claimed initial value one.",
+      "definitions": "Each factor has constant coefficient one and exactly one other monomial, of degree equal to its positive part index.",
+      "dependencies": "The finite interval and natural polynomial operations encode the coefficientwise truncation directly.",
+      "hypotheses": "Degree contributions add and are nonnegative, so taking any monomial of larger degree overshoots the coefficient index.",
+      "nonvacuity": "The coefficient construction returns a natural number at every index, positive at each positive index by the singleton contribution.",
+      "quantifiers": "At each natural index, every factor with larger degree can be omitted. The zero case uses the same finite interval expression.",
+      "scope_and_credit": "Truncation and the empty partition explain the original generating product, offset and first value in A092484.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial index is included in the definition. Totalized logarithm and division on exceptional initial indices leave convergence at infinity unchanged.",
+      "clause": "index-domain-and-logarithm",
+      "conclusion": "The index domain and choice of logarithm in the real quotient faithfully express the sequence limit.",
+      "definitions": "The coefficient is cast to the reals for the natural logarithm. The output filter is the real neighborhood filter at one.",
+      "dependencies": "Mathlib supplies the natural at-top filter, real natural logarithm and real neighborhood filter.",
+      "hypotheses": "The only limiting restriction is that the index tends to infinity. Positivity eventually follows from the coefficient and comparison function.",
+      "nonvacuity": "The natural at-top filter is nontrivial, and the logarithm of the coefficient and the comparison quotient are ordinarily defined on a cofinal tail.",
+      "quantifiers": "The input is a natural number and the at-top filter uses all sufficiently large natural numbers as the index tends to infinity.",
+      "scope_and_credit": "The signed Formula item of A092484 concerns the full sequence whose domain is specified by the original entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Totalized operations give real values at exceptional initial indices, and the limit depends only on the eventual values.",
+      "clause": "logarithmic-asymptotic",
+      "conclusion": "The logarithm of the coefficient divided by the displayed comparison function tends to one.",
+      "definitions": "The numerator is the natural logarithm of the coefficient. The denominator is the square root of twice the index times the natural logarithm of twice the index minus two, with the subtraction inside the second factor.",
+      "dependencies": "The target uses Mathlib real logarithm and square root. The fixed prior solution proves the square-weight quotient with the same limit.",
+      "hypotheses": "The comparison function is eventually positive, so the quotient expresses the asymptotic equivalence of the source.",
+      "nonvacuity": "The comparison function is positive and grows on a cofinal tail, so the limiting ratio specifies leading logarithmic growth.",
+      "quantifiers": "One limit is taken along all natural indices for the single sequence with exponent fixed at two.",
+      "scope_and_credit": "Kotěšovec signed the A092484 conjecture on December 27, 2020. The fixed Trureturing result proves the full conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "630c744bb32ea4ad49e5e310c3a2ef59fa5f59bf98279acdc93eb3976887b024",
+  "repository": "lean4human/L4H-20261211-043006-F95B-KotesovecSquareWeightedDistinctPartitionAsymptotics",
+  "reviewer_operation": "site-review-s-ruJdmv_l0Hw-8gzBAsL_SiZSoyMpPuyv6akhk7hmc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen mathematical statement gives the coefficient, partition sum, truncation, empty partition, natural index domain, natural logarithm and ratio limit. These clauses account for the sequence name, offset, partition interpretation and the single signed conjecture of OEIS A092484. Its other Formula item gives an equivalent generating function. The separate first-power conjecture pertains to another sequence, and the fixed family theorem supplies the proof of the square-weight conjecture.",
+  "source_digest": "4d516ce55a14bef403c9840b696a9253213b4ee1aa7e57e7209a0d9f1ed97f09",
+  "target_id": "proposition"
+}
